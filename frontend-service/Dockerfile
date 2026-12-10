@@ -12,8 +12,8 @@ COPY --from=build /app/dist /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 # uncomment these two for azure version of FLYTE to work and comment out the above COPY for Azure to work!
-#COPY nginx.azure.conf /etc/nginx/conf.d/default.conf
-#COPY start-nginx.sh /start-nginx.sh
+# COPY nginx.azure.conf /etc/nginx/conf.d/default.conf
+# COPY start-nginx.sh /start-nginx.sh
 
 EXPOSE 8080
 # CMD ["/start-nginx.sh"]

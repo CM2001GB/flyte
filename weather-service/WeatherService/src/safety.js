@@ -1,4 +1,4 @@
-onst config = require('./config');
+const config = require('./config');
 
 function evaluate(readings) {
   const t = config.thresholds;

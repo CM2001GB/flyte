@@ -46,9 +46,13 @@ export default function FlightSession() {
             }
 
             // submit flight via orchestrator (creates flight + report in one call)
+            const token = localStorage.getItem('token');
             const response = await fetch('/api/flight/submit', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
                 body: JSON.stringify({
                     flyerId: flyerId,
                     location: form.location,

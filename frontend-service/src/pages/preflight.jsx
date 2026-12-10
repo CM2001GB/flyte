@@ -40,8 +40,11 @@ export default function Preflight() {
 
     try {
       const dateTime = new Date().toISOString();
+      const token = localStorage.getItem('token');
       const url = `/api/flight/assess?lat=${location.lat}&lon=${location.lon}&datetime=${dateTime}&radius=5`;
-      const response = await fetch(url);
+      const response = await fetch(url, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
 
       if (!response.ok) {
         throw new Error(`Gateway returned ${response.status}`);

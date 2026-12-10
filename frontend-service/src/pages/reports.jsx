@@ -29,7 +29,10 @@ export default function AfterFlightReports() {
     async function fetchReports() {
         try {
             const flyerId = localStorage.getItem('flyerId');
-            const response = await fetch(`/api/reports?flyerId=${flyerId}`);
+            const token = localStorage.getItem('token');
+            const response = await fetch(`/api/reports?flyerId=${flyerId}`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
 
             if (!response.ok) {
                 throw new Error(`Server returned ${response.status}`);
@@ -63,9 +66,13 @@ export default function AfterFlightReports() {
     // save edited report via PUT to after-report service
     async function handleSave() {
         try {
+            const token = localStorage.getItem('token');
             const response = await fetch(`/api/reports/${selectedReport.flight_id}`, {
                 method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
                 body: JSON.stringify({
                     flightNotes: editNotes,
                     status: editStatus
@@ -93,8 +100,10 @@ export default function AfterFlightReports() {
         if (!window.confirm('Are you sure you want to delete this report?')) return;
 
         try {
+            const token = localStorage.getItem('token');
             const response = await fetch(`/api/reports/${selectedReport.flight_id}`, {
-                method: 'DELETE'
+                method: 'DELETE',
+                headers: { 'Authorization': `Bearer ${token}` }
             });
 
             if (!response.ok) {

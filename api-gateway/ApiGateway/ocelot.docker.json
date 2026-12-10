@@ -7,7 +7,11 @@
                 { "Host": "orchestrator", "Port": 3002 }
             ],
             "UpstreamPathTemplate": "/api/flight/{everything}",
-            "UpstreamHttpMethod": [ "GET", "POST" ]
+            "UpstreamHttpMethod": [ "GET", "POST" ],
+            "AuthenticationOptions": {
+                "AuthenticationProviderKey": "Bearer",
+                "AllowedScopes": []
+            }
         },
         {
             "DownstreamPathTemplate": "/notams/{everything}",
@@ -34,7 +38,11 @@
                 { "Host": "flight-session-service", "Port": 8010 }
             ],
             "UpstreamPathTemplate": "/api/flights/{everything}",
-            "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ]
+            "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+            "AuthenticationOptions": {
+                "AuthenticationProviderKey": "Bearer",
+                "AllowedScopes": []
+            }
         },
         {
             "DownstreamPathTemplate": "/flights",
@@ -43,7 +51,11 @@
                 { "Host": "flight-session-service", "Port": 8010 }
             ],
             "UpstreamPathTemplate": "/api/flights",
-            "UpstreamHttpMethod": [ "GET", "POST" ]
+            "UpstreamHttpMethod": [ "GET", "POST" ],
+            "AuthenticationOptions": {
+                "AuthenticationProviderKey": "Bearer",
+                "AllowedScopes": []
+            }
         },
         {
             "DownstreamPathTemplate": "/auth/{everything}",
@@ -61,7 +73,11 @@
                 { "Host": "after-report-service", "Port": 8011 }
             ],
             "UpstreamPathTemplate": "/api/reports/{everything}",
-            "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ]
+            "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+            "AuthenticationOptions": {
+                "AuthenticationProviderKey": "Bearer",
+                "AllowedScopes": []
+            }
         },
         {
             "DownstreamPathTemplate": "/reports",
@@ -70,7 +86,11 @@
                 { "Host": "after-report-service", "Port": 8011 }
             ],
             "UpstreamPathTemplate": "/api/reports",
-            "UpstreamHttpMethod": [ "GET", "POST" ]
+            "UpstreamHttpMethod": [ "GET", "POST" ],
+            "AuthenticationOptions": {
+                "AuthenticationProviderKey": "Bearer",
+                "AllowedScopes": []
+            }
         },
         {
             "DownstreamPathTemplate": "/sunrise-sunset",

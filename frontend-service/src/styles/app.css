@@ -17,6 +17,13 @@
   margin-bottom: 1.5rem;
 }
 
+.check-preflight-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+
 .location-status {
   margin-bottom: 1.5rem;
 }

@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Microsoft.AspNetCore.Mvc;
 using Orchestrator.Services;
+using Polly.CircuitBreaker;
 
 namespace Orchestrator.Controllers;
 
@@ -54,7 +55,30 @@ public class FlightController : ControllerBase
         var weatherTask = _weatherClient.EvaluateAsync(lat.Value, lon.Value, flightDatetime);
         var sunTask = _sunClient.EvaluateAsync(lat.Value, lon.Value, flightDatetime);
 
-        await Task.WhenAll(notamTask, weatherTask, sunTask);
+        // // no circuit breaker
+        // await Task.WhenAll(notamTask, weatherTask, sunTask);
+
+        // var notamVerdict = await notamTask;
+        // var weatherVerdict = await weatherTask;
+        // var sunVerdict = await sunTask;
+
+        // with circuit breaker
+        try {
+            await Task.WhenAll(notamTask, weatherTask, sunTask);
+        } catch (BrokenCircuitException) {
+            return StatusCode(503, new{
+                can_fly = false,
+                summary = "A critical service is currently unavailable. Please check service status manually before attempting to fly.",
+                assessed_at = DateTime.UtcNow.ToString("o")
+            });
+        } catch (Exception ex) {
+            return StatusCode(503, new {
+                can_fly = false,
+                summary = "A critical service is currently unreachable. Please check service status manually before attempting to fly.",
+                error = ex.Message,
+                assessed_at = DateTime.UtcNow.ToString("o")
+            });
+        }
 
         var notamVerdict = await notamTask;
         var weatherVerdict = await weatherTask;

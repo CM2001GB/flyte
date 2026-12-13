@@ -43,8 +43,19 @@ export default function Preflight() {
       const url = `/api/flight/assess?lat=${location.lat}&lon=${location.lon}&datetime=${dateTime}&radius=5`;
       const response = await fetch(url);
 
+      // if (!response.ok) {
+      //   throw new Error(`Gateway returned ${response.status}`);
+      // }
+
       if (!response.ok) {
-        throw new Error(`Gateway returned ${response.status}`);
+          try {
+              const errorData = await response.json();
+              setError(errorData.summary || `Assessment failed (status ${response.status})`);
+          } catch {
+              setError(`Could not reach the assessment service. Is the Gateway running? (Gateway returned ${response.status})`);
+          }
+          setLoading(false);
+          return;
       }
 
       const data = await response.json();
@@ -127,6 +138,15 @@ export default function Preflight() {
             <button className="check-preflight-btn" onClick={runPreflightCheck} disabled={loading || !location.lat}>
                 {loading ? 'Running Checks' : 'Run Preflight Check'}
             </button>
+
+            <button className="bypass-preflight-btn" onClick={() => navigate('/session', {
+              state: {
+                lat: location.lat,
+                lon: location.lon,
+                assessedAt: result?.assessed_at || new Date().toISOString(),
+                services: result?.services || {}
+              }
+            })}>Continue Anyway</button>
         </div>
     </div>
 

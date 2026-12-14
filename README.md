@@ -63,13 +63,20 @@ The API Gateway is the single entry point and the orchestrator coordinates multi
 **Prerequisites:** Docker Engine + Docker Compose, Git (for cloning)
 
 **Option A - Clone from GitHub:**
-
+In a new, empty, folder:
 ```bash
 git clone https://github.com/CM2001GB/flyte.git
 cd flyte
 ```
+If the flyte directory is cloned as 'flyte-main', rename it to 'flyte'.
 
-**Option B - Download as ZIP:**
+**Option B - From the submitted FLYTE.zip:**
+Extract FLYTE.zip, then navigate to the project root:
+```bash
+cd FLYTE/flyte
+```
+
+**Option C - Download from GitHub as ZIP:**
 
 Download the repository from [https://github.com/CM2001GB/flyte](https://github.com/CM2001GB/flyte), extract it, and rename the `flyte-main` folder to `flyte`. Then navigate to the project root:
 

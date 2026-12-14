@@ -1,8 +1,8 @@
-**FLYTE**
+# **FLYTE**
 
 Drone Flight Safety Companion. An SOA microservice system for pre-flight safety checks and post-flight record keeping.
 
-**CMP7174 — Service-Oriented Architecture | MSc Advanced Computer Science**
+**CMP7174 - Service-Oriented Architecture | MSc Advanced Computer Science**
 
 ## What is FLYTE
 
@@ -43,8 +43,7 @@ The API Gateway is the single entry point and the orchestrator coordinates multi
 | **After-Report Service** | FastAPI, Python | 8011 | SQLite | Post-flight reports (create, read, update, delete) |
 | **Orchestrator** | ASP.NET Core | 3002 | None | Coordinates pre-flight and post-flight workflows |
 | **API Gateway** | ASP.NET Core, Ocelot | 7000 | None | Single entry point, prefix-based routing |
-| **Frontend** | React 19, Vite, Pico CSS | 8080 | — | User-facing SPA |
-
+| **Frontend** | React 19, Vite, Pico CSS | 8080 | - | User-facing SPA |
 
 ## Business Requirements
 
@@ -61,14 +60,27 @@ The API Gateway is the single entry point and the orchestrator coordinates multi
 
 ## Quick Start
 
-**Prerequisites:** Docker Engine + Docker Compose, Git
+**Prerequisites:** Docker Engine + Docker Compose, Git (for cloning)
+
+**Option A - Clone from GitHub:**
 
 ```bash
-# Clone the repository
 git clone https://github.com/CM2001GB/flyte.git
 cd flyte
+```
 
-# Create .env at the repository root with these values:
+**Option B - Download as ZIP:**
+
+Download the repository from [https://github.com/CM2001GB/flyte](https://github.com/CM2001GB/flyte), extract it, and rename the `flyte-main` folder to `flyte`. Then navigate to the project root:
+
+```bash
+cd flyte
+```
+
+**Configure and run:**
+
+```bash
+# Create .env at the repository root:
 cat > .env << 'EOF'
 MONGO_URI=mongodb+srv://flyte:flytepass123@flyte.lcgfrik.mongodb.net/flyte
 JWT_SECRET=flyte1234
@@ -77,43 +89,39 @@ EOF
 
 # Build and start the full stack
 docker compose up --build
+# Shutdown the full stack
+docker compose down
 ```
 
-Once all 9 containers are running:
+Once all 9 containers are running, access FLYTE via localhost on the following ports:
 
-Frontend: http://localhost:8080
-
-API Gateway: http://localhost:7000
-
-Swagger UIs: http://localhost:8002/docs (User), http://localhost:8011/docs (After-Report)
+- **Frontend:** http://localhost:8080
+- **API Gateway:** http://localhost:7000
+- **Swagger UIs:** http://localhost:8002/docs (User), http://localhost:8011/docs (After-Report)
 
 Setup instructions, configuration details and testing guidelines are in the User Manual document.
 
-Tech Stack
+## Tech Stack
 
-Languages: Python 3.12, Node.js 20/22, C# (.NET 10)
+| Category | Technologies |
+|---|---|
+| **Languages** | Python 3.12, Node.js 20/22, C# (.NET 10) |
+| **Frameworks** | FastAPI, Express, ASP.NET Core |
+| **Databases** | MongoDB Atlas (cloud), SQLite (file-based) |
+| **Infrastructure** | Docker, Docker Compose, Azure Container Apps |
+| **External APIs** | Open-Meteo (weather), sunrise-sunset.org (daylight), NATS PIB archive (NOTAMs) |
+| **Gateway** | Ocelot (ASP.NET Core) |
+| **Auth** | JWT (HS256) + bcrypt password hashing |
 
-Frameworks: FastAPI, Express, ASP.NET Core
+## Team
 
-Databases: MongoDB Atlas (cloud), SQLite (file-based)
+| Student | Service(s) Built |
+|---|---|
+| **Callum Miller** | NOTAM Service, API Gateway, Orchestrator, Azure Deployment, Docker Containerisation, Frontend |
+| **Ibraheem Asim** | Weather Service, User Service, MongoDB Atlas setup, Contributed to API Gateway and Orchestrator |
+| **Jubair Rahman Jim** | Sunset/Sunrise Service, Frontend, Contributed to API Gateway and Orchestrator |
 
-Infrastructure: Docker, Docker Compose, Azure Container Apps
-
-External APIs: Open-Meteo (weather), sunrise-sunset.org (daylight), NATS PIB archive (NOTAMs)
-
-Gateway: Ocelot (ASP.NET Core)
-
-Auth: JWT (HS256) + bcrypt password hashing
-
-
-Student	Service(s) Built	
-
-Callum Miller: NOTAM Service, API Gateway, Orchestrator, Azure Deployment, Docker Containerisation, Frontend 
-
-Ibraheem Asim -	Weather Service, User Service, MongoDB Atlas setup, Contributed to API Gateway and Orchestrator
-
-Jubair Rahman Jim: Sunset/Sunrise Service, Frontend, contributed to API Gateway and Orchestrator
- 
+## Project Structure
 
 ```
 flyte/
@@ -132,7 +140,6 @@ flyte/
 `-- requirements.txt              # Shared Python dependencies
 ```
 
-
 ## Key Design Decisions
 
 1. Microservices over monolith 
@@ -141,7 +148,8 @@ flyte/
 4. Per-service persistence
 5. Environment-specific configuration
 
-Coursework project — BCU MSc Advanced Computer Science, CMP7174, 2026
+Coursework project - BCU MSc Advanced Computer Science, CMP7174, 2026
 
 ## References
+
 Casmir Onyekani (2025). How to structure your README file: README template example. [online] freeCodeCamp.org. Available at: https://www.freecodecamp.org/news/how-to-structure-your-readme-file/ [Accessed 20 Nov. 2026].
